@@ -1,0 +1,268 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>PMS Change Request Desk (Demo) | Chryspyl Nolledo</title><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style>
+/* Layout: classic desktop PMS client. Title bar, menu bar, left module sidebar, working pane with blue caption bars and data grids. Single light look by choice. */
+:root{color-scheme:light;
+  --desk:#c9d6e6; --win:#f4f6f9; --panel:#ffffff; --ink:#1b2430; --muted:#5a6575; --line:#a9b7c9; --grid:#dfe5ee;
+  --cap1:#2f5fa6; --cap2:#1d4385; --side:#e7edf6; --side-head:#4a77b8; --sel:#c5daf5; --alt:#f2f6fb;
+  --ok:#1c6b3c; --ok-bg:#d9f0e0; --warn:#8a5a00; --warn-bg:#fff0c8; --bad:#a3231c; --bad-bg:#fadcd8; --info:#1d4385; --info-bg:#dbe7f8; --mute-bg:#e6e9ee;
+  --ui:Tahoma,"Segoe UI",Verdana,Arial,sans-serif; --mono:Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--desk);color:var(--ink);font-family:var(--ui);font-size:13px;line-height:1.4}
+.app{max-width:1200px;margin:0 auto;background:var(--win);border:1px solid var(--line);min-height:100%}
+.pad{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+.titlebar{background:linear-gradient(var(--cap1),var(--cap2));color:#fff;padding-block:5px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px}
+.titlebar b{font-weight:bold}
+.menubar{background:var(--win);border-bottom:1px solid var(--line);padding-block:3px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:12px}
+.menubar .demo{margin-left:auto;color:var(--warn);background:var(--warn-bg);border:1px solid #e6c870;padding:1px 6px}
+.body{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:520px}
+@media (max-width:720px){.body{grid-template-columns:1fr}}
+nav{background:var(--side);border-right:1px solid var(--line);padding-block:6px;display:grid;align-content:start;gap:6px}
+.sh{background:linear-gradient(var(--side-head),var(--cap2));color:#fff;font-weight:bold;padding:4px 8px;font-size:12px}
+nav button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;font:13px var(--ui);background:none;border:1px solid transparent;color:var(--ink);padding:5px 8px;cursor:pointer}
+nav button:hover{background:#fff;border-color:var(--line)}
+nav button[aria-selected="true"]{background:var(--sel);border-color:#7da2d6;font-weight:bold}
+.ico{width:18px;height:18px;flex:none;display:grid;place-items:center;font-size:11px;font-weight:bold;color:#fff;border-radius:2px}
+@media (max-width:720px){nav{grid-template-columns:repeat(2,minmax(0,1fr));border-right:0;border-bottom:1px solid var(--line)}.sh{grid-column:1/-1}}
+main{padding:10px;display:grid;gap:10px;align-content:start;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);display:grid;min-width:0}
+.cap{background:linear-gradient(var(--cap1),var(--cap2));color:#fff;padding:5px 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+h2{font:bold 14px var(--ui);margin:0}
+h3{font:bold 13px var(--ui);margin:0}
+.cap .count{font-weight:bold}
+.toolbar{background:var(--win);border-bottom:1px solid var(--line);padding:4px 6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.in{padding:10px;display:grid;gap:10px;min-width:0}
+.label{font-size:11px;color:var(--muted)}
+.sub{color:var(--muted);font-size:12px}
+.mono{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.tile{background:var(--panel);border:1px solid var(--line);padding:8px 10px;display:grid;gap:2px}
+.tile b{font:bold 24px var(--ui);font-variant-numeric:tabular-nums}
+.tile.alert b{color:var(--bad)} .tile.warn b{color:var(--warn)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{text-align:left;font-weight:normal;background:linear-gradient(#fbfcfe,#e3e9f2);border:1px solid var(--line);padding:4px 6px;white-space:nowrap;color:var(--ink)}
+td{border:1px solid var(--grid);padding:4px 6px;vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--alt)}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--sel)!important}
+.pill{display:inline-block;font-size:11px;font-weight:bold;padding:0 6px;border:1px solid currentColor;white-space:nowrap}
+.s-Approved,.s-OK{background:var(--ok-bg);color:var(--ok)}
+.s-Pending,.s-DUE_SOON,.s-CHECK_HRS{background:var(--warn-bg);color:var(--warn)}
+.s-Rejected,.s-OVERDUE,.s-REORDER{background:var(--bad-bg);color:var(--bad)}
+.s-Under_review{background:var(--info-bg);color:var(--info)}
+.s-Closed{background:var(--mute-bg);color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.btn{font:12px var(--ui);border:1px solid #8a9ab0;background:linear-gradient(#fff,#e2e8f0);color:var(--ink);padding:3px 10px;border-radius:2px;cursor:pointer}
+.btn:hover{background:linear-gradient(#fff,#d2ddeb);border-color:var(--cap1)}
+.btn.primary{font-weight:bold}
+.btn.ok{color:var(--ok)} .btn.bad{color:var(--bad)}
+.btn[disabled]{opacity:.6;cursor:default}
+nav button:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px dotted var(--cap2);outline-offset:1px}
+select,input,textarea{font:12px var(--ui);color:var(--ink);background:#fff;border:1px solid #8a9ab0;padding:3px 5px;width:100%}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.form label{display:grid;gap:2px;font-size:12px;color:var(--muted)}
+.full{grid-column:1/-1}
+dl{display:grid;grid-template-columns:minmax(110px,max-content) 1fr;gap:0;margin:0;border:1px solid var(--grid)}
+dt{color:var(--muted);background:var(--alt);padding:4px 8px;border-bottom:1px solid var(--grid)} dd{margin:0;min-width:0;padding:4px 8px;border-bottom:1px solid var(--grid)}
+.hist{font-size:12px;color:var(--muted);display:grid;gap:2px;margin:0;padding-left:18px}
+.note{border:1px solid #e6c870;background:var(--warn-bg);padding:6px 10px;font-size:12px}
+.flow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px}
+.flow span{border:1px solid var(--line);padding:3px 8px;background:var(--win);transition:background .3s,color .3s}
+.flow span.on{background:var(--cap1);color:#fff;border-color:var(--cap2)}
+.flow i{color:var(--muted);font-style:normal}
+.err{color:var(--bad);font-size:12px}
+pre{white-space:pre-wrap;font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(--line);padding:8px;margin:0;overflow-x:auto}
+.sp{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.status{background:var(--win);border-top:1px solid var(--line);padding-block:3px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.in>.sp:first-child,.in>h2:first-child{background:linear-gradient(var(--cap1),var(--cap2));color:#fff;margin:-10px -10px 0;padding:5px 10px}
+.in>.row:first-child{background:var(--win);margin:-10px -10px 0;padding:4px 6px;border-bottom:1px solid var(--line)}
+:root{--bg:var(--win);--sea:var(--cap2);--signal:#c47a12}
+</style>
+
+<div class="app">
+<div class="titlebar pad"><span><b>PMS Desk v1.0</b> · MV Sample Star</span><span>Maintenance Support · Office</span></div>
+<div class="menubar pad"><span>File</span><span>Tools</span><span>Help</span><span>Ship: <b>MV Sample Star</b></span><span class="demo">Demo, fictional data, saved in this browser only</span><button class="btn" id="resetBtn" type="button">Reset demo</button></div>
+<div class="body">
+<nav role="tablist">
+  <div class="sh">Ship</div>
+  <button role="tab" data-tab="dash" aria-selected="true"><span class="ico" style="background:#2f5fa6">D</span>Dashboard</button>
+  <button role="tab" data-tab="req"><span class="ico" style="background:#c47a12">CR</span>Change requests</button>
+  <div class="sh">Inventory</div>
+  <button role="tab" data-tab="eq"><span class="ico" style="background:#4b7d3a">E</span>Components</button>
+  <button role="tab" data-tab="parts"><span class="ico" style="background:#7a4fa0">S</span>Spare parts</button>
+  <div class="sh">Documents</div>
+  <button role="tab" data-tab="upload"><span class="ico" style="background:#5a6575">U</span>Upload (demo)</button>
+  <div class="sh">Notifications</div>
+  <button role="tab" data-tab="email"><span class="ico" style="background:#a3231c">@</span>Email alerts (demo)</button>
+</nav>
+<main id="view"></main>
+</div>
+<div class="status pad"><span>Report date 21 Oct 2026 · Provision crane PC-25E</span><span>Built by Chryspyl Nolledo, Chief Officer · AWS portfolio Project 4</span></div>
+</div>
+
+<script>
+const SEED = {"cr": [{"CR No.": "CR-2026-001", "Date Received": "2026-09-02", "Vessel": "MV Sample Star", "Requested By (Rank)": "Chief Officer", "Equipment Code": "DK-CRN-PRV-01-HW", "Equipment": "Provision crane hoisting wire rope", "Type of Change": "Change interval", "Current": "Wire rope inspection every 3 months", "Proposed": "Wire rope inspection every 1 month", "Reason": "2 broken wires found near wedge socket; crane used daily for provisions in port", "Priority": "High", "Status": "Approved", "Reviewed By": "Technical Superintendent", "Decision Date": "2026-09-05", "Days Open": 3, "Remarks": "PMS job updated. Next inspection follows 1-month interval."}, {"CR No.": "CR-2026-002", "Date Received": "2026-09-10", "Vessel": "MV Sample Star", "Requested By (Rank)": "Chief Officer", "Equipment Code": "DK-CRN-PRV-01", "Equipment": "Provision crane", "Type of Change": "Add new job", "Current": "None (annual thorough examination tracked only in certificate file)", "Proposed": "New job: annual thorough examination by competent person, every 12 months", "Reason": "Required for lifting appliance certificate; missing from PMS so it is easy to miss", "Priority": "Medium", "Status": "Pending", "Reviewed By": null, "Decision Date": null, "Days Open": 41, "Remarks": "Waiting for office to confirm job description and class requirement."}, {"CR No.": "CR-2026-003", "Date Received": "2026-09-18", "Vessel": "MV Sample Star", "Requested By (Rank)": "Chief Officer", "Equipment Code": "DK-CRN-PRV-01-HK", "Equipment": "Provision crane jib head sheave", "Type of Change": "Correct data", "Current": "Jib head sheave listed as PC25-SH-01", "Proposed": "Jib head sheave part no. PC25-SH-02", "Reason": "Wrong part number in PMS spare list; matches maker parts list drawing HDM-PC25E-PL-001 Rev. C", "Priority": "Low", "Status": "Approved", "Reviewed By": "Technical Superintendent", "Decision Date": "2026-09-22", "Days Open": 4, "Remarks": "Spare parts list corrected."}, {"CR No.": "CR-2026-004", "Date Received": "2026-09-25", "Vessel": "MV Sample Star", "Requested By (Rank)": "Chief Engineer", "Equipment Code": "DK-CRN-PRV-01-HY", "Equipment": "Provision crane hydraulic return filter", "Type of Change": "Change interval", "Current": "Replace return filter every 1000 running hours", "Proposed": "Replace return filter every 500 running hours", "Reason": "Oil analysis ISO 4406 code 21/19/16, above target 18/16/13; filter bypass indicator showed red", "Priority": "High", "Status": "Under review", "Reviewed By": "Technical Superintendent", "Decision Date": null, "Days Open": 26, "Remarks": "Office asked maker to confirm. Ship to send next oil sample result."}, {"CR No.": "CR-2026-005", "Date Received": "2026-10-03", "Vessel": "MV Sample Star", "Requested By (Rank)": "Second Engineer", "Equipment Code": "DK-CRN-PRV-01-STR", "Equipment": "Provision crane slewing ring", "Type of Change": "Delete job", "Current": "Two jobs for slewing ring greasing (job 4512 and job 4519), both monthly", "Proposed": "Keep job 4512 only; delete job 4519", "Reason": "Duplicate job; the same work is reported twice every month", "Priority": "Low", "Status": "Approved", "Reviewed By": "Technical Superintendent", "Decision Date": "2026-10-06", "Days Open": 3, "Remarks": "Job 4519 deleted. History kept under job 4512."}, {"CR No.": "CR-2026-006", "Date Received": "2026-10-12", "Vessel": "MV Sample Star", "Requested By (Rank)": "Chief Officer", "Equipment Code": "DK-CRN-PRV-01-HST", "Equipment": "Provision crane hoist winch brake", "Type of Change": "Other", "Current": "No brake lining set on board (ROB 0)", "Proposed": "Supply 1 set of brake lining (PC25-WB-01)", "Reason": "Minimum stock is 1 set; last set was used in Feb 2024", "Priority": "Medium", "Status": "Rejected", "Reviewed By": "Technical Superintendent", "Decision Date": "2026-10-13", "Days Open": 1, "Remarks": "Not a PMS change. Ship to raise a spare parts requisition instead."}], "eq": [{"Equipment Code": "DK-CRN-PRV-01", "Parent Code": null, "Level": 1, "Equipment / Component": "Provision crane", "Maker": "Harbourline Deck Machinery Co. (fictional)", "Model": "PC-25E", "Serial No.": "PC25E-19-0457", "Location": "Upper deck stbd aft", "Criticality": "High", "PMS Job": "Annual thorough examination by competent person", "Interval": 12, "Unit (M / H)": "M", "Responsible": "C/O", "Last Done": "2025-11-20", "Next Due": "2026-11-20", "Status": "OK"}, {"Equipment Code": "DK-CRN-PRV-01-STR", "Parent Code": "DK-CRN-PRV-01", "Level": 2, "Equipment / Component": "Pedestal and slewing ring", "Maker": "Harbourline Deck Machinery Co. (fictional)", "Model": "PC-25E", "Serial No.": null, "Location": "Upper deck stbd aft", "Criticality": "High", "PMS Job": "Grease slewing ring (job 4512)", "Interval": 1, "Unit (M / H)": "M", "Responsible": "2/E", "Last Done": "2026-10-02", "Next Due": "2026-11-02", "Status": "DUE SOON"}, {"Equipment Code": "DK-CRN-PRV-01-HST", "Parent Code": "DK-CRN-PRV-01", "Level": 2, "Equipment / Component": "Hoist winch and brake", "Maker": "Harbourline Deck Machinery Co. (fictional)", "Model": "PC-25E", "Serial No.": null, "Location": "Crane house", "Criticality": "High", "PMS Job": "Inspect brake lining and test brake", "Interval": 3, "Unit (M / H)": "M", "Responsible": "2/E", "Last Done": "2026-08-15", "Next Due": "2026-11-15", "Status": "OK"}, {"Equipment Code": "DK-CRN-PRV-01-HW", "Parent Code": "DK-CRN-PRV-01", "Level": 2, "Equipment / Component": "Hoisting wire rope", "Maker": "Harbourline Deck Machinery Co. (fictional)", "Model": "PC25-HW-01", "Serial No.": null, "Location": "Crane jib", "Criticality": "High", "PMS Job": "Inspect hoisting wire rope (CR-2026-001)", "Interval": 1, "Unit (M / H)": "M", "Responsible": "C/O", "Last Done": "2026-09-28", "Next Due": "2026-10-28", "Status": "DUE SOON"}, {"Equipment Code": "DK-CRN-PRV-01-HK", "Parent Code": "DK-CRN-PRV-01", "Level": 2, "Equipment / Component": "Hook block and sheaves", "Maker": "Harbourline Deck Machinery Co. (fictional)", "Model": "PC25-HK-01", "Serial No.": null, "Location": "Crane jib", "Criticality": "High", "PMS Job": "Inspect hook, latch, swivel and sheaves", "Interval": 3, "Unit (M / H)": "M", "Responsible": "C/O", "Last Done": "2026-07-20", "Next Due": "2026-10-20", "Status": "OVERDUE"}, {"Equipment Code": "DK-CRN-PRV-01-HY", "Parent Code": "DK-CRN-PRV-01", "Level": 2, "Equipment / Component": "Hydraulic system", "Maker": "Harbourline Deck Machinery Co. (fictional)", "Model": "PC-25E", "Serial No.": null, "Location": "Crane house", "Criticality": "Medium", "PMS Job": "Replace return filter element", "Interval": 1000, "Unit (M / H)": "H", "Responsible": "2/E", "Last Done": "2026-09-12", "Next Due": "By running hrs", "Status": "CHECK HRS"}, {"Equipment Code": "DK-CRN-PRV-01-EL", "Parent Code": "DK-CRN-PRV-01", "Level": 2, "Equipment / Component": "Electrical, limit switches and E-stop", "Maker": "Harbourline Deck Machinery Co. (fictional)", "Model": "PC-25E", "Serial No.": null, "Location": "Crane house", "Criticality": "High", "PMS Job": "Test limit switches and emergency stop", "Interval": 1, "Unit (M / H)": "M", "Responsible": "ETO", "Last Done": "2026-09-25", "Next Due": "2026-10-25", "Status": "DUE SOON"}, {"Equipment Code": "DK-CRN-HOS-01", "Parent Code": null, "Level": 1, "Equipment / Component": "Hose handling crane", "Maker": "Harbourline Deck Machinery Co. (fictional)", "Model": "HC-50E", "Serial No.": "HC50E-19-0212", "Location": "Manifold stbd", "Criticality": "High", "PMS Job": "Annual thorough examination by competent person", "Interval": 12, "Unit (M / H)": "M", "Responsible": "C/O", "Last Done": "2025-11-20", "Next Due": "2026-11-20", "Status": "OK"}, {"Equipment Code": "DK-WLS-01", "Parent Code": null, "Level": 1, "Equipment / Component": "Windlass, port", "Maker": "Example Marine Winches (fictional)", "Model": "W-48", "Serial No.": "W48-19-1101", "Location": "Forecastle", "Criticality": "High", "PMS Job": "Inspect brake band and test brake holding", "Interval": 12, "Unit (M / H)": "M", "Responsible": "C/O", "Last Done": "2026-03-10", "Next Due": "2027-03-10", "Status": "OK"}, {"Equipment Code": "DK-MWN-01", "Parent Code": null, "Level": 1, "Equipment / Component": "Mooring winch, aft", "Maker": "Example Marine Winches (fictional)", "Model": "MW-20", "Serial No.": "MW20-19-1188", "Location": "Poop deck", "Criticality": "Medium", "PMS Job": "Grease and check brake", "Interval": 3, "Unit (M / H)": "M", "Responsible": "Bosun", "Last Done": "2026-08-20", "Next Due": "2026-11-20", "Status": "OK"}, {"Equipment Code": "DK-ACL-01", "Parent Code": null, "Level": 1, "Equipment / Component": "Accommodation ladder winch", "Maker": "Example Marine Winches (fictional)", "Model": "AL-3", "Serial No.": "AL3-19-0091", "Location": "Main deck port", "Criticality": "Medium", "PMS Job": "Load test and inspect wire", "Interval": 12, "Unit (M / H)": "M", "Responsible": "C/O", "Last Done": "2025-11-12", "Next Due": "2026-11-12", "Status": "OK"}], "sp": [{"Part No.": "PC25-HW-01", "Description": "Hoisting wire rope", "Specification": "14 mm, 35xK7 rotation-resistant, galvanised, MBL 160 kN, length 60 m", "Equipment Code": "DK-CRN-PRV-01-HW", "Min Stock": 1, "ROB": 1, "Unit": "pc", "Location": "Bosun store", "Status": "OK", "Reorder Qty": 0, "Last Received": "2025-03-14", "Remarks": "Cert. required"}, {"Part No.": "PC25-HW-02", "Description": "Wedge socket, wire end", "Specification": "For 14 mm rope, SWL 2.5 t", "Equipment Code": "DK-CRN-PRV-01-HW", "Min Stock": 1, "ROB": 1, "Unit": "pc", "Location": "Bosun store", "Status": "OK", "Reorder Qty": 0, "Last Received": "2025-03-14", "Remarks": null}, {"Part No.": "PC25-HK-01", "Description": "Cargo hook with swivel and safety latch", "Specification": "SWL 2.5 t, forged steel", "Equipment Code": "DK-CRN-PRV-01-HK", "Min Stock": 1, "ROB": 1, "Unit": "pc", "Location": "Bosun store", "Status": "OK", "Reorder Qty": 0, "Last Received": "2024-11-02", "Remarks": "Cert. required"}, {"Part No.": "PC25-SH-01", "Description": "Hook block sheave", "Specification": "Dia. 300 mm, groove for 14 mm rope", "Equipment Code": "DK-CRN-PRV-01-HK", "Min Stock": 1, "ROB": 1, "Unit": "pc", "Location": "Deck store", "Status": "OK", "Reorder Qty": 0, "Last Received": "2024-11-02", "Remarks": null}, {"Part No.": "PC25-SH-02", "Description": "Jib head sheave", "Specification": "Dia. 300 mm, groove for 14 mm rope", "Equipment Code": "DK-CRN-PRV-01-HK", "Min Stock": 1, "ROB": 0, "Unit": "pc", "Location": "Deck store", "Status": "REORDER", "Reorder Qty": 1, "Last Received": null, "Remarks": null}, {"Part No.": "PC25-BR-01", "Description": "Sheave bearing", "Specification": "Deep groove ball bearing 6210-2RS", "Equipment Code": "DK-CRN-PRV-01-HK", "Min Stock": 2, "ROB": 4, "Unit": "pc", "Location": "Deck store", "Status": "OK", "Reorder Qty": 0, "Last Received": "2025-06-20", "Remarks": null}, {"Part No.": "PC25-WB-01", "Description": "Hoist winch brake lining set", "Specification": "Set of 2 linings with rivets", "Equipment Code": "DK-CRN-PRV-01-HST", "Min Stock": 1, "ROB": 0, "Unit": "set", "Location": "Deck store", "Status": "REORDER", "Reorder Qty": 1, "Last Received": "2024-02-10", "Remarks": null}, {"Part No.": "PC25-LS-01", "Description": "Hoist limit switch", "Specification": "Upper and lower, IP66", "Equipment Code": "DK-CRN-PRV-01-EL", "Min Stock": 1, "ROB": 1, "Unit": "pc", "Location": "Electrical store", "Status": "OK", "Reorder Qty": 0, "Last Received": "2025-06-20", "Remarks": null}, {"Part No.": "PC25-LS-02", "Description": "Slewing limit switch", "Specification": "Rotary cam type, IP66", "Equipment Code": "DK-CRN-PRV-01-EL", "Min Stock": 1, "ROB": 1, "Unit": "pc", "Location": "Electrical store", "Status": "OK", "Reorder Qty": 0, "Last Received": "2025-06-20", "Remarks": null}, {"Part No.": "PC25-HY-01", "Description": "Hydraulic hose assembly", "Specification": "1/2 in. 2SN, length 1.5 m, JIC fittings", "Equipment Code": "DK-CRN-PRV-01-HY", "Min Stock": 2, "ROB": 1, "Unit": "pc", "Location": "Hydraulic store", "Status": "REORDER", "Reorder Qty": 1, "Last Received": "2026-01-15", "Remarks": null}, {"Part No.": "PC25-HY-02", "Description": "Luffing cylinder seal kit", "Specification": "Bore 100 mm, rod 60 mm", "Equipment Code": "DK-CRN-PRV-01-HY", "Min Stock": 1, "ROB": 1, "Unit": "kit", "Location": "Hydraulic store", "Status": "OK", "Reorder Qty": 0, "Last Received": "2025-06-20", "Remarks": null}, {"Part No.": "PC25-HY-03", "Description": "Hydraulic oil filter element", "Specification": "Return line, 10 micron", "Equipment Code": "DK-CRN-PRV-01-HY", "Min Stock": 2, "ROB": 1, "Unit": "pc", "Location": "Hydraulic store", "Status": "REORDER", "Reorder Qty": 1, "Last Received": "2026-04-08", "Remarks": null}, {"Part No.": "PC25-EL-01", "Description": "Emergency stop push button", "Specification": "Mushroom head, twist release, IP66", "Equipment Code": "DK-CRN-PRV-01-EL", "Min Stock": 1, "ROB": 2, "Unit": "pc", "Location": "Electrical store", "Status": "OK", "Reorder Qty": 0, "Last Received": "2024-11-02", "Remarks": null}, {"Part No.": "PC25-LU-01", "Description": "Slewing ring grease", "Specification": "Lithium EP2, 18 kg pail", "Equipment Code": "DK-CRN-PRV-01-STR", "Min Stock": 1, "ROB": 2, "Unit": "pail", "Location": "Paint store", "Status": "OK", "Reorder Qty": 0, "Last Received": "2026-04-08", "Remarks": "Consumable"}]}
+;
+const STATUSES=["Pending","Under review","Approved","Rejected","Closed"];
+let S;
+function fresh(){return {cr:SEED.cr.map(r=>Object.assign({hist:[{d:r["Date Received"],t:"Received from ship by email"}].concat(r["Decision Date"]?[{d:r["Decision Date"],t:r.Status+" by "+(r["Reviewed By"]||"office")}]:[])},r)),sp:SEED.sp.map(r=>Object.assign({},r)),ran:false}}
+function load(){try{const x=localStorage.getItem("pmsdesk_v1");S=x?JSON.parse(x):fresh()}catch(e){S=fresh()}}
+function save(){try{localStorage.setItem("pmsdesk_v1",JSON.stringify(S))}catch(e){}}
+load();
+const today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pill=s=>`<span class="pill s-${String(s).replace(/ /g,"_")}">${esc(s)}</span>`;
+const fmt=d=>{if(!d||!/^\d{4}-/.test(d))return esc(d||"–");const x=new Date(d+"T00:00");return x.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})};
+let tab="dash",openCR=null,filter="All";
+const V=document.getElementById("view");
+
+function render(){
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
+  V.innerHTML={dash,req,eq,parts,upload,email}[tab]();
+  bind();
+}
+function counts(){const c={};STATUSES.forEach(s=>c[s]=0);S.cr.forEach(r=>c[r.Status]=(c[r.Status]||0)+1);return c}
+function dash(){
+  const c=counts(),open=c.Pending+c["Under review"];
+  const od=SEED.eq.filter(e=>e.Status==="OVERDUE"),ds=SEED.eq.filter(e=>e.Status==="DUE SOON");
+  const low=S.sp.filter(p=>p.ROB<p["Min Stock"]);
+  return `<div class="tiles">
+   <div class="tile"><span class="label">Change requests</span><b>${S.cr.length}</b></div>
+   <div class="tile warn"><span class="label">Open (pending, review)</span><b>${open}</b></div>
+   <div class="tile alert"><span class="label">PMS jobs overdue</span><b>${od.length}</b></div>
+   <div class="tile warn"><span class="label">Jobs due soon</span><b>${ds.length}</b></div>
+   <div class="tile alert"><span class="label">Spares below minimum</span><b>${low.length}</b></div></div>
+  <div class="two">
+   <section class="panel"><div class="in"><div class="sp"><h2>Open change requests</h2><button class="btn" data-go="req">View all</button></div>
+    <div class="tbl"><table><thead><tr><th>CR No.</th><th>Equipment</th><th>Status</th></tr></thead><tbody>
+    ${S.cr.filter(r=>r.Status==="Pending"||r.Status==="Under review").map(r=>`<tr class="click" data-cr="${r["CR No."]}"><td class="mono">${r["CR No."]}</td><td>${esc(r.Equipment)}<div class="sub">${esc(r["Type of Change"])}</div></td><td>${pill(r.Status)}</td></tr>`).join("")||`<tr><td colspan="3" class="sub">No open requests.</td></tr>`}
+    </tbody></table></div></div></section>
+   <section class="panel"><div class="in"><div class="sp"><h2>Needs attention</h2><button class="btn" data-go="eq">Equipment</button></div>
+    <div class="tbl"><table><tbody>
+    ${od.concat(ds).map(e=>`<tr><td>${esc(e["Equipment / Component"])}<div class="sub">${esc(e["PMS Job"])}</div></td><td class="mono">${fmt(e["Next Due"])}</td><td>${pill(e.Status)}</td></tr>`).join("")}
+    ${low.map(p=>`<tr><td>${esc(p.Description)}<div class="sub mono">${p["Part No."]}</div></td><td class="mono">ROB ${p.ROB} / min ${p["Min Stock"]}</td><td>${pill("REORDER")}</td></tr>`).join("")}
+    </tbody></table></div></div></section></div>`;
+}
+function req(){
+  if(openCR) return detail(S.cr.find(r=>r["CR No."]===openCR));
+  const c=counts(),list=S.cr.filter(r=>filter==="All"||r.Status===filter);
+  return `<section class="panel"><div class="in"><div class="sp"><h2>Change Request Log</h2><button class="btn primary" id="newBtn">New request</button></div>
+   <div class="row">${["All"].concat(STATUSES).map(s=>`<button class="btn" data-f="${s}" ${filter===s?'style="border-color:var(--signal);color:var(--sea)"':""}>${s}${s==="All"?"":" ("+c[s]+")"}</button>`).join("")}</div>
+   <div id="newForm"></div>
+   <div class="tbl"><table><thead><tr><th>CR No.</th><th>Received</th><th>Equipment</th><th>Change</th><th>Priority</th><th>Status</th></tr></thead><tbody>
+   ${list.map(r=>`<tr class="click" data-cr="${r["CR No."]}"><td class="mono">${r["CR No."]}</td><td class="mono">${fmt(r["Date Received"])}</td><td>${esc(r.Equipment)}<div class="sub">${esc(r["Requested By (Rank)"])}</div></td><td>${esc(r["Type of Change"])}</td><td>${esc(r.Priority)}</td><td><select data-st="${r["CR No."]}" aria-label="Status of ${r["CR No."]}" style="width:auto">${STATUSES.map(s=>`<option ${s===r.Status?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")||`<tr><td colspan="6" class="sub">No requests with this status.</td></tr>`}
+   </tbody></table></div><p class="sub" style="margin:0">Tap a request to review it. In the live version, Approved and Closed requests send an email notice to the ship through Amazon SNS.</p></div></section>`;
+}
+function detail(r){
+  const done=r.Status==="Closed";
+  return `<section class="panel"><div class="in"><div class="row"><button class="btn" id="backBtn">Back to log</button></div>
+   <div class="sp"><h2><span class="mono" style="font-size:1rem">${r["CR No."]}</span> ${esc(r.Equipment)}</h2>${pill(r.Status)}</div>
+   <dl><dt>Received</dt><dd>${fmt(r["Date Received"])} from ${esc(r.Vessel)}</dd><dt>Requested by</dt><dd>${esc(r["Requested By (Rank)"])}</dd>
+   <dt>Equipment code</dt><dd class="mono">${esc(r["Equipment Code"])}</dd><dt>Type of change</dt><dd>${esc(r["Type of Change"])}</dd>
+   <dt>Current</dt><dd>${esc(r.Current)}</dd><dt>Proposed</dt><dd>${esc(r.Proposed)}</dd><dt>Reason</dt><dd>${esc(r.Reason)}</dd>
+   <dt>Priority</dt><dd>${esc(r.Priority)}</dd><dt>Remarks</dt><dd>${esc(r.Remarks||"–")}</dd></dl>
+   ${done?`<p class="sub" style="margin:0">This request is closed.</p>`:`<div class="panel" style="background:var(--bg)"><h3>Office decision</h3>
+   <label class="sub" for="rem">Remarks to ship</label><textarea id="rem" rows="2" placeholder="Interval updated in PMS. Continue recording broken wires."></textarea><div id="remErr" class="err" hidden>Add a remark before rejecting so the ship knows why.</div>
+   <div class="row"><button class="btn" data-set="Under review">Mark under review</button><button class="btn ok" data-set="Approved">Approve</button><button class="btn bad" data-set="Rejected">Reject</button><button class="btn" data-set="Closed">Close</button></div></div>`}
+   <div id="toast" class="note" hidden></div>
+   <div><h3>History</h3><ol class="hist">${r.hist.map(h=>`<li><span class="mono">${fmt(h.d)}</span> · ${esc(h.t)}</li>`).join("")}</ol></div></div></section>`;
+}
+function eq(){
+  return `<section class="panel"><div class="in"><h2>Master Equipment List</h2><p class="sub" style="margin:0">Deck machinery in code hierarchy. Level 2 rows are components of the provision crane.</p>
+  <div class="tbl"><table><thead><tr><th>Code</th><th>Equipment</th><th>PMS job</th><th>Interval</th><th>Resp.</th><th>Last done</th><th>Next due</th><th>Status</th></tr></thead><tbody>
+  ${SEED.eq.map(e=>`<tr><td class="mono">${e.Level===2?"&nbsp;&nbsp;":""}${e["Equipment Code"]}</td><td>${esc(e["Equipment / Component"])}</td><td>${esc(e["PMS Job"])}</td><td class="mono">${esc(e.Interval)} ${esc(e["Unit (M / H)"]||"")}</td><td>${esc(e.Responsible)}</td><td class="mono">${fmt(e["Last Done"])}</td><td class="mono">${fmt(e["Next Due"])}</td><td>${pill(e.Status)}</td></tr>`).join("")}
+  </tbody></table></div></div></section>`;
+}
+function parts(){
+  return `<section class="panel"><div class="in"><div class="sp"><h2>Spare parts, provision crane PC-25E</h2><span class="sub">ROB = remaining on board</span></div>
+  <div class="tbl"><table><thead><tr><th>Part no.</th><th>Description</th><th>Specification</th><th>Min</th><th>ROB</th><th>Order</th><th>Location</th><th>Status</th></tr></thead><tbody>
+  ${S.sp.map(p=>{const st=p.ROB<p["Min Stock"]?"REORDER":"OK";return `<tr><td class="mono">${p["Part No."]}</td><td>${esc(p.Description)}${p.Remarks?`<div class="sub">${esc(p.Remarks)}</div>`:""}</td><td>${esc(p.Specification)}</td><td class="mono">${p["Min Stock"]}</td><td class="mono">${p.ROB}</td><td class="mono">${st==="REORDER"?p["Min Stock"]-p.ROB:"–"}</td><td>${esc(p.Location)}</td><td>${pill(st)}</td></tr>`}).join("")}
+  </tbody></table></div><p class="sub" style="margin:0">Part numbers follow maker drawing HDM-PC25E-PL-001 Rev. C. The jib head sheave was corrected to PC25-SH-02 under CR-2026-003.</p></div></section>`;
+}
+function upload(){
+  return `<section class="panel"><div class="in"><h2>Read a parts list with Amazon Textract</h2>
+  <div class="note"><b>For demonstration purposes only.</b> Uploading is turned off on this public page. In the live system, a parts manual or drawing (PDF) uploaded to Amazon S3 starts a Lambda function. Amazon Textract reads the parts table, each part is saved to the PartsList table in DynamoDB, and any spare below minimum stock is emailed for requisition through Amazon SNS.</div>
+  <div class="row"><input type="file" disabled aria-label="Upload disabled in demo"><span class="sub">Upload locked: owner only</span></div>
+  <div class="flow" id="flow"><span>PDF</span><i>→</i><span>S3</span><i>→</i><span>Lambda</span><i>→</i><span>Textract</span><i>→</i><span>DynamoDB</span><i>→</i><span>SNS email</span></div>
+  <div class="row"><button class="btn primary" id="runBtn">Run sample</button><span class="sub">Sample file: ProvisionCrane_PartsList.pdf (drawing HDM-PC25E-PL-001 Rev. C)</span></div>
+  <div id="out">${S.ran?result():""}</div></div></section>`;
+}
+function result(){
+  const low=S.sp.filter(p=>p.ROB<p["Min Stock"]);
+  return `<div class="tiles"><div class="tile"><span class="label">Rows read</span><b>14 / 14</b></div><div class="tile"><span class="label">Saved to DynamoDB</span><b>14</b></div><div class="tile alert"><span class="label">Below minimum</span><b>${low.length}</b></div></div>
+  <div class="tbl"><table><thead><tr><th>Part no. read</th><th>Description</th><th>Qty</th><th>Stock check</th></tr></thead><tbody>
+  ${S.sp.map(p=>`<tr><td class="mono">${p["Part No."]}</td><td>${esc(p.Description)}</td><td class="mono">${p["Min Stock"]}</td><td>${pill(p.ROB<p["Min Stock"]?"REORDER":"OK")}</td></tr>`).join("")}</tbody></table></div>
+  <h3>SNS email sent to office</h3>
+  <pre>Subject: Provision crane spares: ${low.length} to reorder
+
+Parts list read: ProvisionCrane_PartsList.pdf
+Parts saved: 14
+
+SPARES BELOW MINIMUM - please raise requisition:
+${low.map(p=>`- ${p["Part No."]}  ${p.Description}  (ROB ${p.ROB}, Min ${p["Min Stock"]}, order ${p["Min Stock"]-p.ROB})`).join("\n")}</pre>`;
+}
+function email(){
+  return `<section class="panel"><div class="in"><h2>Get change request notices by email</h2>
+  <div class="note"><b>For demonstration purposes only.</b> No email is sent and your address is not saved. In the live system, this form calls a small Lambda that subscribes your address to an Amazon SNS topic with a filter, so you receive a notice only when a change request is Approved or Closed. AWS first sends a confirmation email that you must accept.</div>
+  <form class="form" id="ef" novalidate>
+  <label class="full">Email address<input id="em" type="email" placeholder="master.samplestar@example.com" autocomplete="off"></label>
+  <fieldset class="full" style="border:1px solid var(--line);padding:6px 10px"><legend class="label">Notify me when a request is</legend>
+  <label class="row"><input type="checkbox" style="width:auto" checked> Approved</label>
+  <label class="row"><input type="checkbox" style="width:auto" checked> Closed</label></fieldset>
+  <div id="eErr" class="err full" hidden>Enter a valid email address.</div>
+  <div class="row full"><button class="btn primary" type="submit">Subscribe (demo)</button></div></form>
+  <div id="eOk" class="note" hidden></div></div></section>`;
+}
+function bind(){
+  const ef=document.getElementById("ef");if(ef)ef.onsubmit=e=>{e.preventDefault();const v=document.getElementById("em").value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){document.getElementById("eErr").hidden=false;return}
+    document.getElementById("eErr").hidden=true;const ok=document.getElementById("eOk");ok.hidden=false;
+    ok.textContent="Demo only, nothing was sent. In the live version, AWS would now send a confirmation email to "+v+".";document.getElementById("em").value=""};
+  V.querySelectorAll("select[data-st]").forEach(s=>{s.onclick=e=>e.stopPropagation();s.onchange=()=>{const r=S.cr.find(x=>x["CR No."]===s.dataset.st),st=s.value;r.Status=st;r["Decision Date"]=today();r.hist.push({d:today(),t:"Status changed to "+st+" in log"});save();render()}});
+  V.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{tab=b.dataset.go;openCR=null;render()});
+  V.querySelectorAll("[data-cr]").forEach(t=>t.onclick=()=>{tab="req";openCR=t.dataset.cr;render();window.scrollTo(0,0)});
+  V.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+  const back=document.getElementById("backBtn");if(back)back.onclick=()=>{openCR=null;render()};
+  V.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{
+    const r=S.cr.find(x=>x["CR No."]===openCR),st=b.dataset.set,rem=document.getElementById("rem").value.trim();
+    if(st==="Rejected"&&!rem){document.getElementById("remErr").hidden=false;return}
+    r.Status=st;r["Decision Date"]=today();r["Reviewed By"]="Technical Superintendent";if(rem)r.Remarks=rem;
+    r.hist.push({d:today(),t:st+(rem?": "+rem:"")});save();render();
+    const t=document.getElementById("toast");t.hidden=false;
+    t.textContent=(st==="Approved"||st==="Closed")?`Status set to ${st}. In the live version, an email notice goes to the ship.`:`Status set to ${st}. No email is sent for this status.`;
+  });
+  const nb=document.getElementById("newBtn");if(nb)nb.onclick=()=>{
+    const n=S.cr.length+1,id="CR-2026-"+String(n).padStart(3,"0");
+    document.getElementById("newForm").innerHTML=`<div class="panel" style="background:var(--bg)"><h3>New request ${id}</h3><form class="form" id="crf" novalidate>
+    <label>Equipment<select id="f_eq">${SEED.eq.map(e=>`<option value="${e["Equipment Code"]}">${esc(e["Equipment / Component"])}</option>`).join("")}</select></label>
+    <label>Requested by<select id="f_by"><option>Chief Officer</option><option>Chief Engineer</option><option>Second Engineer</option><option>Master</option></select></label>
+    <label>Type of change<select id="f_type"><option>Change interval</option><option>Add new job</option><option>Delete job</option><option>Correct data</option></select></label>
+    <label>Priority<select id="f_pr"><option>Medium</option><option>High</option><option>Low</option></select></label>
+    <label class="full">Current<input id="f_cur" placeholder="Inspect brake lining every 3 months"></label>
+    <label class="full">Proposed<input id="f_pro" placeholder="Inspect brake lining every 2 months"></label>
+    <label class="full">Reason<textarea id="f_rea" rows="2" placeholder="Lining wear found above normal during last inspection"></textarea></label>
+    <div id="fErr" class="err full" hidden>Fill in Proposed and Reason before saving.</div>
+    <div class="row full"><button class="btn primary" type="submit">Save request</button><button class="btn" type="button" id="cancelNew">Cancel</button></div></form></div>`;
+    document.getElementById("cancelNew").onclick=()=>document.getElementById("newForm").innerHTML="";
+    document.getElementById("crf").onsubmit=e=>{e.preventDefault();
+      const g=k=>document.getElementById(k).value.trim();
+      if(!g("f_pro")||!g("f_rea")){document.getElementById("fErr").hidden=false;return}
+      const eqr=SEED.eq.find(x=>x["Equipment Code"]===g("f_eq"));
+      S.cr.push({"CR No.":id,"Date Received":today(),Vessel:"MV Sample Star","Requested By (Rank)":g("f_by"),"Equipment Code":eqr["Equipment Code"],Equipment:eqr["Equipment / Component"],"Type of Change":g("f_type"),Current:g("f_cur")||"–",Proposed:g("f_pro"),Reason:g("f_rea"),Priority:g("f_pr"),Status:"Pending",Remarks:"",hist:[{d:today(),t:"Logged by Maintenance Support"}]});
+      save();filter="All";render();};
+  };
+  const run=document.getElementById("runBtn");if(run)run.onclick=()=>{
+    const steps=[...document.querySelectorAll("#flow span")];run.disabled=true;
+    document.getElementById("out").innerHTML="";
+    steps.forEach((s,i)=>setTimeout(()=>{steps.forEach(x=>x.classList.remove("on"));s.classList.add("on");
+      if(i===steps.length-1){S.ran=true;save();document.getElementById("out").innerHTML=result();run.disabled=false}},i*450));
+  };
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;openCR=null;render()});
+document.getElementById("resetBtn").onclick=()=>{S=fresh();save();openCR=null;filter="All";render()};
+render();
+</script>
+
+</body></html>

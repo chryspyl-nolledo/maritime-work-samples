@@ -1,0 +1,29 @@
+vessel,equipment_code,equipment_name,category,team,location,maker
+MV Demo Navigator,DK-LSA-LB1,Lifeboat No.1 (incl. engine),LSA,Deck,Boat deck STBD,Fassmer
+MV Demo Navigator,DK-LSA-DAV1,Lifeboat Davit No.1 & falls,LSA,Deck,Boat deck STBD,Schat-Harding
+MV Demo Navigator,DK-LSA-LR,Liferafts (6 x 25p),LSA,Deck,Embarkation deck,Viking
+MV Demo Navigator,DK-LSA-LJ,Lifejackets & lifebuoys,LSA,Deck,All decks,—
+MV Demo Navigator,DK-FFE-EXT,Portable fire extinguishers,FFE,Deck,Accommodation & decks,—
+MV Demo Navigator,DK-FFE-FB,EV fire blankets (car deck),FFE,Deck,Car deck,—
+MV Demo Navigator,DK-FFE-SCBA,SCBA sets & fireman outfits,FFE,Deck,Fire stations,Dräger
+MV Demo Navigator,DK-FFE-HYD,Fire hydrants & hoses,FFE,Deck,All decks,—
+MV Demo Navigator,DK-FFE-DET,Fire detection & general alarm,FFE,Deck,Bridge panel,Consilium
+MV Demo Navigator,BR-NAV-RAD1,X-Band Radar,Navigation,Deck,Bridge,Furuno
+MV Demo Navigator,BR-NAV-RAD2,S-Band Radar,Navigation,Deck,Bridge,Furuno
+MV Demo Navigator,BR-NAV-GYRO,Gyro compass,Navigation,Deck,Bridge,Anschütz
+MV Demo Navigator,BR-NAV-ECDIS,ECDIS (x2),Navigation,Deck,Bridge,Furuno
+MV Demo Navigator,BR-NAV-VDR,Voyage Data Recorder,Navigation,Deck,Bridge,JRC
+MV Demo Navigator,BR-COM-GMDSS,GMDSS station,Communication,Deck,Bridge,JRC
+MV Demo Navigator,BR-COM-EPIRB,EPIRB & SART,Communication,Deck,Bridge wings,McMurdo
+MV Demo Navigator,DK-MOOR-WF,Mooring winch FWD,Deck machinery,Deck,Forecastle,—
+MV Demo Navigator,DK-MOOR-WA,Mooring winch AFT,Deck machinery,Deck,Poop deck,—
+MV Demo Navigator,DK-RAMP-ST,Stern ramp & hydraulics,Deck machinery,Deck,Stern,MacGregor
+MV Demo Navigator,DK-HULL-WTD,Watertight doors,Hull & structure,Deck,All decks,—
+MV Demo Navigator,ER-ME,Main engine,Propulsion,Engine,Engine room,MAN
+MV Demo Navigator,ER-AE1,Auxiliary engine No.1,Power generation,Engine,Engine room,Yanmar
+MV Demo Navigator,ER-EG,Emergency generator,Power generation,Engine,Emergency gen. room,Cummins
+MV Demo Navigator,ER-PUR,Fuel oil purifier,Fuel system,Engine,Purifier room,Alfa Laval
+MV Demo Navigator,ER-AC,Main air compressor,Compressed air,Engine,Engine room,Sperre
+MV Demo Navigator,ER-OWS,Oily water separator,Pollution prevention,Engine,Engine room,—
+MV Demo Navigator,ER-STP,Sewage treatment plant,Pollution prevention,Engine,Engine room,—
+MV Demo Navigator,ER-STEER,Steering gear,Steering,Engine,Steering gear room,—

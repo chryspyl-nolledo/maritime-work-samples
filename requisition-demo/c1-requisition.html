@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Demo page: Ship Spare Parts Requisition to Odoo Purchase with AI Quote Comparison (fictional demo).">
+<title>C1 Ship Spares Requisition | SeaLink Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600&family=Libre+Franklin:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%}
+:root{--tint:rgba(255,255,255,0.10);--panel:rgba(250,252,254,0.94);--panel-line:rgba(12,44,74,0.14);--ink:#12273b;--ink-soft:#46596b;--hero-ink:#0b2a4a;--accent:#1d5f99;--chip:rgba(29,95,153,0.10);--ok:#1b6e44;--warn:#945b00;
+--display:"Zilla Slab",Georgia,serif;--body:"Libre Franklin","Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--tint:rgba(4,14,26,0.55);--panel:rgba(12,24,38,0.94);--panel-line:rgba(200,220,240,0.14);--ink:#e8eef4;--ink-soft:#a9b8c6;--hero-ink:#f4f8fb;--accent:#7fb6e8;--chip:rgba(127,182,232,0.14);--ok:#5cd69a;--warn:#f5b95f;color-scheme:dark}}
+:root[data-theme="dark"]{--tint:rgba(4,14,26,0.55);--panel:rgba(12,24,38,0.94);--panel-line:rgba(200,220,240,0.14);--ink:#e8eef4;--ink-soft:#a9b8c6;--hero-ink:#f4f8fb;--accent:#7fb6e8;--chip:rgba(127,182,232,0.14);--ok:#5cd69a;--warn:#f5b95f;color-scheme:dark}
+body{background:#1c4f80;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65}
+.sea{position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--tint),var(--tint)),url("bg.jpg") center 62%/cover no-repeat}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:7vh 6vh;color:var(--hero-ink)}
+.rank{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(32px,6vw,50px);line-height:1.08;margin:6px 0 12px;text-wrap:balance}
+.lead{max-width:44em;font-size:17px;margin:0}
+main{background:var(--panel);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:14px 14px 0 0;border:1px solid var(--panel-line);border-bottom:0}
+.inner{padding:28px 20px 44px;display:grid;gap:34px}
+@media (min-width:760px){.inner{padding:38px 42px 54px}}
+h2{font-family:var(--display);font-weight:600;font-size:25px;margin:0 0 10px}
+h3{font-family:var(--display);font-weight:500;font-size:19px;margin:14px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--accent)}
+.notice{font-size:14px;color:var(--ink-soft);padding:12px 14px;border:1px solid var(--panel-line);border-radius:8px;background:var(--chip);margin:10px 0 16px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--mono);font-size:12px;margin:8px 0 14px}
+.flow span{border:1px solid var(--panel-line);background:var(--chip);border-radius:6px;padding:2px 8px}
+.flow i{font-style:normal;color:var(--ink-soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:12px}
+label.fld{display:block;font-size:13px;font-weight:600;color:var(--ink-soft)}
+label.fld select,label.fld input{display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--panel-line);border-radius:7px;background:var(--panel);color:var(--ink);font-family:var(--body);font-size:14px}
+.lines-box{border:1px solid var(--panel-line);border-radius:9px;padding:12px;background:var(--chip);margin:12px 0}
+.line-row{display:grid;grid-template-columns:1fr 90px auto;gap:8px;align-items:center;margin-bottom:8px}
+.line-row select,.line-row input{padding:7px 9px;border:1px solid var(--panel-line);border-radius:6px;background:var(--panel);color:var(--ink);font-size:14px}
+.btn{display:inline-block;background:var(--accent);color:#fff!important;padding:8px 15px;border-radius:8px;font-weight:600;font-size:14px;border:0;cursor:pointer;font-family:var(--body);text-decoration:none!important;margin:4px 8px 4px 0}
+.btn.sec{background:transparent;color:var(--accent)!important;border:1px solid var(--accent)}
+:root[data-theme="dark"] .btn:not(.sec){color:#0b2033!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn:not(.sec){color:#0b2033!important}}
+button.btn:disabled{opacity:.55;cursor:not-allowed}
+.status{font-size:15px;padding:12px 14px;border:1px solid var(--panel-line);border-radius:8px;background:var(--chip);margin:12px 0}
+.status[hidden],.report[hidden]{display:none}
+.badge{display:inline-block;font-family:var(--mono);font-size:12px;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--accent);font-weight:500}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 14px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--panel-line);vertical-align:top}
+th{font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);font-weight:500}
+.lookup{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.lookup input{padding:8px 10px;border:1px solid var(--panel-line);border-radius:7px;background:var(--panel);color:var(--ink);font-family:var(--mono);font-size:14px;width:220px}
+footer{font-family:var(--mono);font-size:12px;color:var(--ink-soft);border-top:1px solid var(--panel-line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="sea" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+  <div class="rank">Project C1 · Serverless Maritime Procurement · Fictional Demo</div>
+  <h1>Ship Spare Parts Requisition → Odoo Purchase</h1>
+  <p class="lead">Submit a vessel spare parts requisition. AWS Lambda validates and saves it to DynamoDB, n8n notifies the Superintendent on Telegram, checks SeaLink MNL warehouse stock, creates supplier RFQs in Odoo 18, and runs Gemini AI quote comparison.</p>
+</header>
+<main><div class="inner">
+
+<section>
+  <h2>1. Submit a Vessel Spare Parts Requisition</h2>
+  <div class="flow">
+    <span>Requisition Form</span><i>→</i><span>Lambda + DynamoDB</span><i>→</i><span>Telegram Superintendent Approval</span><i>→</i><span>Odoo MNL Stock Check / 3 RFQs</span><i>→</i><span>Gemini Quote Comparison</span><i>→</i><span>Confirmed PO</span>
+  </div>
+  <p class="notice"><strong>Safety &amp; cost controls:</strong> Only preset fictional vessels and SeaLink <code>SP-</code> spare parts are accepted (max 20 requisitions/day). In-stock parts are reserved from Manila Warehouse; out-of-stock parts trigger 3 supplier RFQs in Odoo Purchase.</p>
+
+  <form id="req-form">
+    <div class="grid2">
+      <label class="fld">Vessel (Demo Fleet)
+        <select id="vessel" required>
+          <option value="MV Pacific Demo Star">MV Pacific Demo Star (Bulk Carrier)</option>
+          <option value="MV Island Demo Express">MV Island Demo Express (Ro-Ro Passenger)</option>
+          <option value="MV Reefer Demo Glory">MV Reefer Demo Glory (Reefer)</option>
+          <option value="MT Coastal Demo Spirit">MT Coastal Demo Spirit (Product Tanker)</option>
+        </select>
+      </label>
+      <label class="fld">Department
+        <select id="department" required>
+          <option value="Engine">Engine Department</option>
+          <option value="Deck">Deck Department</option>
+        </select>
+      </label>
+      <label class="fld">PMS Job Code / Reason
+        <select id="pms_job" required>
+          <option value="PMS-ME-4000H · Main Engine Top Overhaul & Cooling Pump">PMS-ME-4000H · Main Engine Top Overhaul &amp; Cooling Pump</option>
+          <option value="PMS-AE-1000H · Aux Engine Fuel Filter & Purifier Service">PMS-AE-1000H · Aux Engine Fuel Filter &amp; Purifier Service</option>
+          <option value="PMS-DK-MOOR · Pre-Arrival Mooring & Deck Gear Replacement">PMS-DK-MOOR · Pre-Arrival Mooring &amp; Deck Gear Replacement</option>
+          <option value="PMS-SAF-SOLAS · Monthly LSA / FFA Safety Inspection">PMS-SAF-SOLAS · Monthly LSA / FFA Safety Inspection</option>
+        </select>
+      </label>
+      <label class="fld">Urgency
+        <select id="urgency" required>
+          <option value="Urgent">Urgent (Next Port Call)</option>
+          <option value="Critical (AOG/Off-hire risk)">Critical (AOG / Off-hire risk)</option>
+          <option value="Routine">Routine (Stock Replenishment)</option>
+        </select>
+      </label>
+      <label class="fld">Required Delivery Port
+        <select id="required_port" required>
+          <option value="Manila (MNL)">Manila (MNL)</option>
+          <option value="Batangas">Batangas</option>
+          <option value="Cebu">Cebu</option>
+          <option value="Subic">Subic</option>
+        </select>
+      </label>
+      <label class="fld">Required Delivery Date
+        <input type="date" id="required_date" required>
+      </label>
+    </div>
+
+    <div class="lines-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong style="font-size:14px">Requested Spare Parts (1–5 lines)</strong>
+        <button type="button" class="btn sec" id="add-line" style="padding:4px 10px;font-size:13px">+ Add Part Line</button>
+      </div>
+      <div id="lines-container"></div>
+    </div>
+
+    <button class="btn" id="submit-btn" type="submit">Submit Requisition</button>
+  </form>
+
+  <div class="status" id="status" role="status" aria-live="polite" hidden></div>
+</section>
+
+<section>
+  <h2>2. Check Requisition Status by ID</h2>
+  <p style="font-size:14px;color:var(--ink-soft)">Enter a Requisition ID (e.g. <code>REQ-20261115-001</code>) to inspect live approval, stock reservation, supplier RFQs, AI recommendation, and confirmed Odoo Purchase Order.</p>
+  <div class="lookup">
+    <input type="text" id="lookup-id" placeholder="REQ-YYYYMMDD-001">
+    <button type="button" class="btn sec" id="lookup-btn">Check Status</button>
+  </div>
+</section>
+
+<section class="report" id="report" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+    <h2 id="r-title" style="margin:0">Requisition Details</h2>
+    <span class="badge" id="r-status"></span>
+  </div>
+  <p id="r-meta" style="font-family:var(--mono);font-size:13px;color:var(--ink-soft);margin-top:4px"></p>
+
+  <h3>Requested Parts &amp; SeaLink MNL Warehouse Check</h3>
+  <table id="r-lines-table">
+    <thead><tr><th>Part No.</th><th>Description</th><th>Qty</th><th>MNL Warehouse Action</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <div id="r-rfq-section" hidden>
+    <h3>Odoo Purchase RFQs &amp; Supplier Quotes</h3>
+    <table id="r-rfq-table">
+      <thead><tr><th>Odoo RFQ</th><th>Supplier</th><th>Type</th><th>Lead Time</th><th>Total (PHP)</th><th>Meets Date?</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div id="r-ai-section" hidden>
+    <h3>Gemini AI Quote Comparison &amp; Recommendation</h3>
+    <div class="notice" id="r-ai-box" style="color:var(--ink)"></div>
+  </div>
+
+  <div id="r-po-section" hidden>
+    <h3>Confirmed Odoo Purchase Order</h3>
+    <div class="notice" id="r-po-box" style="border-color:var(--ok);color:var(--ink)"></div>
+  </div>
+</section>
+
+<footer>Fictional training data (SeaLink Ship Spares Demo). Built with an AI agent for portfolio demonstration. <a href="index.html">Home</a></footer>
+</div></main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var API = "https://rdodomamkjfkwygpogm2pafytu0havrz.lambda-url.ap-southeast-1.on.aws/";
+  var PARTS = [
+    ["SP-AE-001", "Aux Engine Fuel Filter Element (In Stock: 40)"],
+    ["SP-ME-002", "Main Engine Cylinder Head Gasket (Out of Stock: 0 → Triggers RFQ)"],
+    ["SP-PMP-001", "Seawater Pump Mechanical Seal (Out of Stock: 0 → Triggers RFQ)"],
+    ["SP-ME-001", "Main Engine Fuel Injector Nozzle (In Stock: 6)"],
+    ["SP-PUR-001", "Fuel Oil Purifier Gasket Kit (In Stock: 10)"],
+    ["SP-AC-001", "Air Compressor Valve Plate Set (In Stock: 2)"],
+    ["SP-LUB-001", "Hydraulic Oil ISO VG 68 200L Drum (In Stock: 8)"],
+    ["SP-DK-001", "Mooring Rope 64mm x 220m Coil (In Stock: 2)"],
+    ["SP-DK-002", "Wire Rope Grease 18kg Pail (In Stock: 25)"],
+    ["SP-SAF-001", "Fire Hose 2.5in x 20m with Couplings (In Stock: 12)"],
+    ["SP-SAF-002", "SOLAS Lifejacket Adult (In Stock: 60)"],
+    ["SP-SAF-003", "SCBA Air Cylinder 6.8L (In Stock: 4)"],
+    ["SP-ELC-001", "Portable Gas Detector O2 Sensor (In Stock: 1)"],
+    ["SP-NAV-001", "Navigation Light Bulb 24V 60W (In Stock: 80)"]
+  ];
+
+  function byId(id) { return document.getElementById(id); }
+  function el(tag, text) { var e = document.createElement(tag); if (text != null) e.textContent = text; return e; }
+  function say(msg) { var s = byId("status"); s.hidden = false; s.textContent = msg; }
+
+  // Default required_date = 5 days from today
+  var d = new Date(Date.now() + 5 * 86400000);
+  byId("required_date").value = d.toISOString().slice(0, 10);
+
+  function addLine(defaultPart, defaultQty) {
+    var box = byId("lines-container");
+    if (box.children.length >= 5) return;
+    var row = el("div"); row.className = "line-row";
+    var sel = el("select");
+    PARTS.forEach(function (p) {
+      var opt = el("option", p[0] + " — " + p[1]);
+      opt.value = p[0];
+      if (p[0] === defaultPart) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    var qty = el("input"); qty.type = "number"; qty.min = "1"; qty.max = "50"; qty.value = String(defaultQty || 2);
+    var del = el("button", "✕"); del.type = "button"; del.className = "btn sec"; del.style.padding = "5px 10px";
+    del.addEventListener("click", function () {
+      if (box.children.length > 1) box.removeChild(row);
+    });
+    row.appendChild(sel); row.appendChild(qty); row.appendChild(del);
+    box.appendChild(row);
+  }
+
+  // Pre-fill 1 in-stock part (SP-AE-001) + 1 out-of-stock part (SP-ME-002) for a complete demo
+  addLine("SP-AE-001", 4);
+  addLine("SP-ME-002", 2);
+
+  byId("add-line").addEventListener("click", function () { addLine("SP-PMP-001", 1); });
+
+  function callApi(method, query, body) {
+    var opts = { method: method, headers: {} };
+    if (body) { opts.headers["content-type"] = "application/json"; opts.body = JSON.stringify(body); }
+    return fetch(API + (query || ""), opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { return { code: r.status, data: d }; });
+    });
+  }
+
+  function renderRequisition(req) {
+    if (!req) return;
+    byId("r-title").textContent = req.req_id + " · " + req.vessel;
+    byId("r-status").textContent = req.status || "Submitted";
+    byId("r-meta").textContent = [
+      req.department + " Dept",
+      req.pms_job,
+      "Urgency: " + req.urgency,
+      "Port: " + req.required_port,
+      "Need by: " + req.required_date
+    ].join(" · ");
+
+    var stockMap = {};
+    (req.stock_summary || []).forEach(function (s) { stockMap[s.part_no] = s; });
+
+    var tbody = byId("r-lines-table").querySelector("tbody");
+    tbody.textContent = "";
+    (req.lines || []).forEach(function (ln) {
+      var tr = el("tr");
+      tr.appendChild(el("td", ln.part_no));
+      tr.appendChild(el("td", ln.description));
+      tr.appendChild(el("td", String(ln.qty)));
+      var st = stockMap[ln.part_no];
+      var actionText = st
+        ? (st.action === "RESERVED"
+            ? "✅ Reserved from MNL Stock (On hand: " + st.on_hand + ")"
+            : "⚠️ Short (On hand: " + st.on_hand + ") → Buy " + st.to_buy_qty + " via RFQ")
+        : "Pending Superintendent approval";
+      tr.appendChild(el("td", actionText));
+      tbody.appendChild(tr);
+    });
+
+    var rfqs = req.rfq_quotes || [];
+    var rfqSec = byId("r-rfq-section");
+    if (rfqs.length) {
+      var rtbody = byId("r-rfq-table").querySelector("tbody");
+      rtbody.textContent = "";
+      rfqs.forEach(function (q) {
+        var tr = el("tr");
+        tr.appendChild(el("td", q.po_name || ("PO #" + q.po_id)));
+        tr.appendChild(el("td", q.supplier_name));
+        tr.appendChild(el("td", q.part_type));
+        tr.appendChild(el("td", q.lead_days + " days (" + q.est_delivery + ")"));
+        tr.appendChild(el("td", "₱" + Number(q.total_amount).toLocaleString()));
+        tr.appendChild(el("td", q.meets_required_date ? "✅ Yes" : "⚠️ Late"));
+        rtbody.appendChild(tr);
+      });
+      rfqSec.hidden = false;
+    } else {
+      rfqSec.hidden = true;
+    }
+
+    var ai = req.ai_comparison;
+    var aiSec = byId("r-ai-section");
+    if (ai && ai.summary) {
+      byId("r-ai-box").textContent = "Recommended Supplier: " + (ai.recommended_supplier || "-") +
+        " (" + (ai.recommended_po || "-") + ") — " + ai.summary;
+      aiSec.hidden = false;
+    } else {
+      aiSec.hidden = true;
+    }
+
+    var po = req.confirmed_po;
+    var poSec = byId("r-po-section");
+    if (po && po.po_name) {
+      byId("r-po-box").textContent = "✅ Confirmed Odoo Purchase Order " + po.po_name +
+        " with " + po.supplier_name + " for ₱" + Number(po.total_amount || 0).toLocaleString() +
+        " (Other draft RFQs cancelled in Odoo).";
+      poSec.hidden = false;
+    } else {
+      poSec.hidden = true;
+    }
+
+    byId("report").hidden = false;
+  }
+
+  var pollTimer = null;
+  function pollStatus(reqId, triesLeft) {
+    clearTimeout(pollTimer);
+    byId("lookup-id").value = reqId;
+    callApi("GET", "?req_id=" + encodeURIComponent(reqId)).then(function (r) {
+      if (r.code === 200 && r.data.requisition) {
+        var req = r.data.requisition;
+        renderRequisition(req);
+        say("Requisition " + reqId + " — Current status: " + req.status);
+        if (triesLeft > 0 && req.status !== "PO Confirmed" && req.status !== "Fulfilled from Stock" && req.status !== "Rejected") {
+          pollTimer = setTimeout(function () { pollStatus(reqId, triesLeft - 1); }, 12000);
+        }
+        return;
+      }
+      say(r.data.error || ("Status check returned HTTP " + r.code));
+    }).catch(function () { say("Network error while checking status."); });
+  }
+
+  byId("req-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var rows = byId("lines-container").querySelectorAll(".line-row");
+    var lines = [];
+    for (var i = 0; i < rows.length; i++) {
+      var sel = rows[i].querySelector("select").value;
+      var q = parseInt(rows[i].querySelector("input").value, 10) || 1;
+      lines.push({ part_no: sel, qty: q });
+    }
+    var payload = {
+      vessel: byId("vessel").value,
+      department: byId("department").value,
+      pms_job: byId("pms_job").value,
+      urgency: byId("urgency").value,
+      required_port: byId("required_port").value,
+      required_date: byId("required_date").value,
+      lines: lines
+    };
+    byId("submit-btn").disabled = true;
+    say("Submitting requisition to AWS Lambda + DynamoDB...");
+    callApi("POST", "", payload).then(function (r) {
+      byId("submit-btn").disabled = false;
+      if (r.code === 202 && r.data.req_id) {
+        renderRequisition(r.data.requisition);
+        say("Submitted " + r.data.req_id + ". Polling status every 12 seconds...");
+        pollStatus(r.data.req_id, 30);
+        return;
+      }
+      say(r.data.error || ("Submission failed (" + r.code + ")"));
+    }).catch(function () {
+      byId("submit-btn").disabled = false;
+      say("Network error. Make sure the Function URL is configured.");
+    });
+  });
+
+  byId("lookup-btn").addEventListener("click", function () {
+    var id = byId("lookup-id").value.trim().toUpperCase();
+    if (!id) return;
+    pollStatus(id, 10);
+  });
+})();
+</script>
+</body>
+</html>

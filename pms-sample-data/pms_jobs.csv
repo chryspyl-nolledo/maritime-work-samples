@@ -1,0 +1,41 @@
+job_id,vessel,equipment_code,job_title,maintenance_type,frequency,interval_days,responsible,last_done,next_due,status
+PMS-001,MV Demo Navigator,BR-NAV-GYRO,Gyro error check & log,Preventive,Daily,1,3/M,2026-11-29,2026-11-30,Due this week
+PMS-002,MV Demo Navigator,BR-NAV-ECDIS,ECDIS function check & chart updates,Preventive,Weekly,7,2/M,2026-11-26,2026-12-03,Due this week
+PMS-003,MV Demo Navigator,DK-LSA-LB1,Lifeboat engine test run (3 min ahead/astern),Preventive,Weekly,7,3/M,2026-11-24,2026-12-01,Due this week
+PMS-004,MV Demo Navigator,DK-FFE-DET,General alarm & fire detection test,Preventive,Weekly,7,3/M,2026-11-20,2026-11-27,Overdue
+PMS-005,MV Demo Navigator,ER-EG,Emergency generator test run on load,Preventive,Weekly,7,2/E,2026-11-25,2026-12-02,Due this week
+PMS-006,MV Demo Navigator,BR-COM-GMDSS,"GMDSS daily/weekly tests (DSC, NAVTEX)",Preventive,Weekly,7,2/M,2026-11-27,2026-12-04,Due this week
+PMS-007,MV Demo Navigator,BR-NAV-RAD1,Radar performance monitor check,Preventive,Monthly,30,2/M,2026-10-29,2026-11-28,Done – defect found
+PMS-008,MV Demo Navigator,BR-NAV-RAD2,Radar performance monitor check,Preventive,Monthly,30,2/M,2026-11-17,2026-12-17,Planned
+PMS-009,MV Demo Navigator,DK-LSA-LJ,Lifejackets & lifebuoys inspection,Preventive,Monthly,30,3/M,2026-11-09,2026-12-09,Planned
+PMS-010,MV Demo Navigator,DK-LSA-LR,Liferaft visual inspection & HRU check,Preventive,Monthly,30,3/M,2026-11-02,2026-12-02,Due this week
+PMS-011,MV Demo Navigator,DK-FFE-EXT,Portable extinguishers monthly inspection,Preventive,Monthly,30,3/M,2026-10-24,2026-11-23,Done – defect found
+PMS-012,MV Demo Navigator,DK-FFE-SCBA,SCBA cylinder pressure & mask check,Preventive,Monthly,30,3/M,2026-11-14,2026-12-14,Planned
+PMS-013,MV Demo Navigator,DK-FFE-HYD,Fire hydrant & hose inspection,Preventive,Monthly,30,3/M,2026-11-04,2026-12-04,Due this week
+PMS-014,MV Demo Navigator,DK-FFE-FB,EV fire blanket condition check,Preventive,Monthly,30,3/M,2026-10-30,2026-11-29,Done – replacement needed
+PMS-015,MV Demo Navigator,DK-HULL-WTD,Watertight doors operation test,Preventive,Monthly,30,C/O,2026-11-11,2026-12-11,Planned
+PMS-016,MV Demo Navigator,BR-COM-EPIRB,EPIRB & SART self-test,Preventive,Monthly,30,2/M,2026-11-19,2026-12-19,Planned
+PMS-017,MV Demo Navigator,ER-PUR,Purifier bowl cleaning,Preventive,Monthly,30,3/E,2026-10-31,2026-11-30,Due this week
+PMS-018,MV Demo Navigator,ER-OWS,OWS & 15 ppm alarm test,Preventive,Monthly,30,2/E,2026-11-21,2026-12-21,Planned
+PMS-019,MV Demo Navigator,DK-MOOR-WF,Mooring winch brake & greasing,Preventive,Quarterly,90,C/O,2026-09-10,2026-12-09,Planned
+PMS-020,MV Demo Navigator,DK-MOOR-WA,Mooring winch brake & greasing,Preventive,Quarterly,90,C/O,2026-08-21,2026-11-19,Overdue
+PMS-021,MV Demo Navigator,DK-RAMP-ST,Stern ramp hinge & hydraulic hose inspection,Preventive,Quarterly,90,C/O,2026-10-15,2027-01-13,Planned
+PMS-022,MV Demo Navigator,ER-STP,Sewage plant cleaning & test,Preventive,Quarterly,90,2/E,2026-09-30,2026-12-29,Planned
+PMS-023,MV Demo Navigator,ER-STEER,Steering gear test & oil check,Preventive,Quarterly,90,C/E,2026-09-02,2026-12-01,Due this week
+PMS-024,MV Demo Navigator,DK-LSA-DAV1,"Davit & falls inspection, winch brake test",Preventive,6-Monthly,180,C/O,2026-07-02,2026-12-29,Planned
+PMS-025,MV Demo Navigator,BR-NAV-VDR,VDR performance check (internal),Preventive,6-Monthly,180,2/M,2026-08-01,2027-01-28,Planned
+PMS-026,MV Demo Navigator,DK-LSA-LB1,Lifeboat & davit annual thorough exam (vendor),Preventive,Yearly,365,C/O,2025-12-24,2026-12-24,Planned
+PMS-027,MV Demo Navigator,DK-LSA-LR,Liferaft annual servicing (shore),Preventive,Yearly,365,C/O,2025-11-14,2026-11-14,Postponed – waiting next port slot
+PMS-028,MV Demo Navigator,DK-FFE-EXT,Extinguishers annual service (vendor),Preventive,Yearly,365,C/O,2026-02-02,2027-02-02,Planned
+PMS-029,MV Demo Navigator,DK-FFE-SCBA,SCBA annual service & hydrotest check,Preventive,Yearly,365,C/O,2026-05-13,2027-05-13,Planned
+PMS-030,MV Demo Navigator,BR-NAV-VDR,VDR annual performance test (APT),Preventive,Yearly,365,2/M,2026-01-03,2027-01-03,Planned
+PMS-031,MV Demo Navigator,BR-COM-GMDSS,GMDSS annual radio survey,Preventive,Yearly,365,2/M,2026-03-24,2027-03-24,Planned
+PMS-032,MV Demo Navigator,BR-COM-EPIRB,EPIRB shore-based maintenance,Preventive,5-Yearly,1825,2/M,2024-06-12,2029-06-11,Planned
+PMS-033,MV Demo Navigator,DK-LSA-DAV1,Lifeboat falls renewal,Preventive,5-Yearly,1825,C/O,2022-04-04,2027-04-03,Planned
+PMS-034,MV Demo Navigator,ER-ME,Main engine unit overhaul (cyl. 1),Preventive,Yearly / running hours,365,C/E,2026-05-13,2027-05-13,Planned
+PMS-035,MV Demo Navigator,ER-AE1,Aux engine top overhaul,Preventive,6-Monthly / running hours,180,2/E,2026-05-23,2026-11-19,Overdue
+PMS-036,MV Demo Navigator,ER-AC,Air compressor valves overhaul,Preventive,6-Monthly / running hours,180,3/E,2026-09-20,2027-03-19,Planned
+PMS-037,MV Demo Navigator,ER-EG,Emergency generator annual load test,Preventive,Yearly,365,2/E,2025-11-30,2026-11-30,Due this week
+PMS-038,MV Demo Navigator,DK-HULL-WTD,Hull & void spaces inspection,Preventive,Yearly,365,C/O,2026-08-21,2027-08-21,Planned
+PMS-039,MV Demo Navigator,ER-OWS,OWS overhaul,Preventive,Yearly,365,2/E,2025-10-15,2026-10-15,Postponed – waiting spare
+PMS-040,MV Demo Navigator,DK-RAMP-ST,Stern ramp wire renewal,Preventive,5-Yearly,1825,C/O,2022-10-21,2027-10-20,Planned

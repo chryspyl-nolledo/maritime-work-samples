@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Demo page: Digital Vessel Inspection (iAuditor-style) to Odoo Maintenance & Auto-Requisition (fictional demo).">
+<title>C2 Digital Vessel Inspection | SeaLink Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600&family=Libre+Franklin:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%}
+:root{--tint:rgba(255,255,255,0.10);--panel:rgba(250,252,254,0.94);--panel-line:rgba(12,44,74,0.14);--ink:#12273b;--ink-soft:#46596b;--hero-ink:#0b2a4a;--accent:#1d5f99;--chip:rgba(29,95,153,0.10);--ok:#1b6e44;--fail:#a82424;
+--display:"Zilla Slab",Georgia,serif;--body:"Libre Franklin","Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--tint:rgba(4,14,26,0.55);--panel:rgba(12,24,38,0.94);--panel-line:rgba(200,220,240,0.14);--ink:#e8eef4;--ink-soft:#a9b8c6;--hero-ink:#f4f8fb;--accent:#7fb6e8;--chip:rgba(127,182,232,0.14);--ok:#5cd69a;--fail:#f77676;color-scheme:dark}}
+:root[data-theme="dark"]{--tint:rgba(4,14,26,0.55);--panel:rgba(12,24,38,0.94);--panel-line:rgba(200,220,240,0.14);--ink:#e8eef4;--ink-soft:#a9b8c6;--hero-ink:#f4f8fb;--accent:#7fb6e8;--chip:rgba(127,182,232,0.14);--ok:#5cd69a;--fail:#f77676;color-scheme:dark}
+body{background:#1c4f80;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65}
+.sea{position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--tint),var(--tint)),url("bg.jpg") center 62%/cover no-repeat}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:7vh 6vh;color:var(--hero-ink)}
+.rank{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(32px,6vw,50px);line-height:1.08;margin:6px 0 12px;text-wrap:balance}
+.lead{max-width:44em;font-size:17px;margin:0}
+main{background:var(--panel);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:14px 14px 0 0;border:1px solid var(--panel-line);border-bottom:0}
+.inner{padding:28px 20px 44px;display:grid;gap:34px}
+@media (min-width:760px){.inner{padding:38px 42px 54px}}
+h2{font-family:var(--display);font-weight:600;font-size:25px;margin:0 0 10px}
+h3{font-family:var(--display);font-weight:500;font-size:19px;margin:14px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--accent)}
+.notice{font-size:14px;color:var(--ink-soft);padding:12px 14px;border:1px solid var(--panel-line);border-radius:8px;background:var(--chip);margin:10px 0 16px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--mono);font-size:12px;margin:8px 0 14px}
+.flow span{border:1px solid var(--panel-line);background:var(--chip);border-radius:6px;padding:2px 8px}
+.flow i{font-style:normal;color:var(--ink-soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+label.fld{display:block;font-size:13px;font-weight:600;color:var(--ink-soft)}
+label.fld select,label.fld input{display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--panel-line);border-radius:7px;background:var(--panel);color:var(--ink);font-family:var(--body);font-size:14px}
+.chk-card{border:1px solid var(--panel-line);border-radius:9px;padding:14px;background:var(--chip);margin-bottom:12px}
+.chk-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chk-cat{font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--accent);font-weight:500}
+.chk-grid{display:grid;grid-template-columns:130px 1fr 220px;gap:8px;align-items:center}
+@media(max-width:660px){.chk-grid{grid-template-columns:1fr}}
+.chk-grid select,.chk-grid input[type="text"]{padding:7px 9px;border:1px solid var(--panel-line);border-radius:6px;background:var(--panel);color:var(--ink);font-size:14px;width:100%}
+.spares-row{margin-top:8px;padding-top:8px;border-top:1px dashed var(--panel-line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:13px}
+.btn{display:inline-block;background:var(--accent);color:#fff!important;padding:8px 15px;border-radius:8px;font-weight:600;font-size:14px;border:0;cursor:pointer;font-family:var(--body);text-decoration:none!important;margin:4px 8px 4px 0}
+.btn.sec{background:transparent;color:var(--accent)!important;border:1px solid var(--accent)}
+:root[data-theme="dark"] .btn:not(.sec){color:#0b2033!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn:not(.sec){color:#0b2033!important}}
+.status{font-size:15px;padding:12px 14px;border:1px solid var(--panel-line);border-radius:8px;background:var(--chip);margin:12px 0}
+.status[hidden],.report[hidden]{display:none}
+.badge{display:inline-block;font-family:var(--mono);font-size:12px;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--accent);font-weight:500}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 14px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--panel-line);vertical-align:top}
+th{font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);font-weight:500}
+footer{font-family:var(--mono);font-size:12px;color:var(--ink-soft);border-top:1px solid var(--panel-line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="sea" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+  <div class="rank">Project C2 · Digital Vessel Inspection (iAuditor-style) · Fictional Demo</div>
+  <h1>Pre-Arrival &amp; Pre-Loading Checklist → Odoo Maintenance</h1>
+  <p class="lead">Complete a shipboard inspection across Lifesaving, Firefighting, Mooring, and Cargo Hold items. Failed items automatically create Odoo 18 Maintenance Work Orders, trigger a C1 Spare Parts Requisition when spares are needed, and send an AI summary for the Master on Telegram.</p>
+</header>
+<main><div class="inner">
+
+<section>
+  <h2>1. Complete Shipboard Checklist</h2>
+  <div class="flow">
+    <span>iAuditor-style Checklist</span><i>→</i><span>Lambda + Private S3</span><i>→</i><span>n8n C2</span><i>→</i><span>Odoo Maintenance Work Orders</span><i>→</i><span>Auto C1 Requisition (if spares needed)</span><i>→</i><span>Gemini Master Summary + Telegram</span>
+  </div>
+  <p class="notice"><strong>Chief Officer workflow:</strong> Failed items create work orders in Odoo Maintenance (team: <em>Fleet Technical &amp; Deck Maintenance</em>). Checking "Needs spare parts" automatically creates a linked C1 Requisition.</p>
+
+  <form id="insp-form">
+    <div class="grid2">
+      <label class="fld">Vessel (Demo Fleet)
+        <select id="vessel" required>
+          <option value="MV Pacific Demo Star">MV Pacific Demo Star (Bulk Carrier)</option>
+          <option value="MV Island Demo Express">MV Island Demo Express (Ro-Ro Passenger)</option>
+          <option value="MV Reefer Demo Glory">MV Reefer Demo Glory (Reefer)</option>
+          <option value="MT Coastal Demo Spirit">MT Coastal Demo Spirit (Product Tanker)</option>
+        </select>
+      </label>
+      <label class="fld">Inspection Type
+        <select id="inspection_type" required>
+          <option value="Pre-Arrival Inspection">Pre-Arrival Inspection</option>
+          <option value="Pre-Loading Cargo & Deck Checklist">Pre-Loading Cargo &amp; Deck Checklist</option>
+          <option value="Weekly SOLAS LSA/FFA Safety Round">Weekly SOLAS LSA/FFA Safety Round</option>
+        </select>
+      </label>
+      <label class="fld">Port
+        <select id="port" required>
+          <option value="Manila (MNL)">Manila (MNL)</option>
+          <option value="Batangas">Batangas</option>
+          <option value="Cebu">Cebu</option>
+          <option value="Subic">Subic</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="items-container"></div>
+
+    <button class="btn" id="submit-btn" type="submit">Submit Vessel Inspection</button>
+  </form>
+
+  <div class="status" id="status" role="status" aria-live="polite" hidden></div>
+</section>
+
+<section class="report" id="report" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+    <h2 id="r-title" style="margin:0">Inspection Summary</h2>
+    <span class="badge" id="r-status"></span>
+  </div>
+  <p id="r-meta" style="font-family:var(--mono);font-size:13px;color:var(--ink-soft);margin-top:4px"></p>
+
+  <h3>Checklist Findings &amp; Odoo Maintenance Work Orders</h3>
+  <table id="r-table">
+    <thead><tr><th>Category</th><th>Item</th><th>Result</th><th>Odoo Work Order / Action</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <div id="r-summary-sec" hidden>
+    <h3>AI Master's Inspection Brief (Sent to Telegram)</h3>
+    <div class="notice" id="r-summary-box" style="color:var(--ink)"></div>
+  </div>
+</section>
+
+<footer>Fictional training data (SeaLink Ship Spares Demo). Built with an AI agent for portfolio demonstration. <a href="index.html">Home</a></footer>
+</div></main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var API = "https://lshvq6dwuz2wqva4l2yycr7xve0glcwk.lambda-url.ap-southeast-1.on.aws/";
+  var CHECKLIST = [
+    {
+      code: "CHK-LSA-01",
+      cat: "1. Lifesaving (LSA)",
+      title: "Lifeboat embarkation light, SOLAS lifejackets & SCBA cylinder pressure",
+      defaultResult: "Pass",
+      defaultRemarks: "All 4 SCBA cylinders at 300 bar; embarkation light tested OK.",
+      defaultPhoto: "NONE",
+      defaultSpares: false,
+      part: "SP-SAF-003 (SCBA Air Cylinder 6.8L)"
+    },
+    {
+      code: "CHK-FFA-01",
+      cat: "2. Firefighting (FFA)",
+      title: "Main deck fire hydrant #3 valve & 2.5in fire hose couplings",
+      defaultResult: "Fail",
+      defaultRemarks: "Fire hose box #3 canvas split near coupling; access partially obstructed.",
+      defaultPhoto: "PHOTO_08",
+      defaultSpares: true,
+      part: "SP-SAF-001 (Fire Hose 2.5in x 20m with Couplings)"
+    },
+    {
+      code: "CHK-MOOR-01",
+      cat: "3. Mooring",
+      title: "Forecastle mooring winch #1 brake lining & 64mm mooring coil condition",
+      defaultResult: "Fail",
+      defaultRemarks: "Forward spring line chafed on fairlead; tangled coils on forecastle deck.",
+      defaultPhoto: "PHOTO_02",
+      defaultSpares: true,
+      part: "SP-DK-001 (Mooring Rope 64mm x 220m Coil)"
+    },
+    {
+      code: "CHK-HOLD-01",
+      cat: "4. Cargo Hold",
+      title: "Cargo Hold #2 hatch cover hydraulic line & portable gas detector O2 sensor",
+      defaultResult: "Pass",
+      defaultRemarks: "Bilge suction tested satisfactory; hydraulic lines dry.",
+      defaultPhoto: "NONE",
+      defaultSpares: false,
+      part: "SP-LUB-001 (Hydraulic Oil ISO VG 68 200L Drum)"
+    }
+  ];
+
+  function byId(id) { return document.getElementById(id); }
+  function el(tag, text) { var e = document.createElement(tag); if (text != null) e.textContent = text; return e; }
+  function say(msg) { var s = byId("status"); s.hidden = false; s.textContent = msg; }
+
+  var box = byId("items-container");
+  CHECKLIST.forEach(function (it) {
+    var card = el("div"); card.className = "chk-card"; card.dataset.code = it.code;
+    var head = el("div"); head.className = "chk-head";
+    head.appendChild(el("span", it.cat)); head.firstChild.className = "chk-cat";
+    head.appendChild(el("strong", it.title));
+    card.appendChild(head);
+
+    var grid = el("div"); grid.className = "chk-grid";
+    var selRes = el("select"); selRes.className = "res-sel";
+    ["Pass", "Fail", "NA"].forEach(function (r) {
+      var o = el("option", r); o.value = r; if (r === it.defaultResult) o.selected = true; selRes.appendChild(o);
+    });
+    var rem = el("input"); rem.type = "text"; rem.className = "rem-inp"; rem.value = it.defaultRemarks; rem.placeholder = "Inspector remarks...";
+    var selPhoto = el("select"); selPhoto.className = "photo-sel";
+    [
+      ["NONE", "No Evidence Photo"],
+      ["PHOTO_02", "Photo: Tangled Mooring Ropes"],
+      ["PHOTO_07", "Photo: Open Cargo Hold"],
+      ["PHOTO_08", "Photo: Blocked Fire Equipment"]
+    ].forEach(function (p) {
+      var o = el("option", p[1]); o.value = p[0]; if (p[0] === it.defaultPhoto) o.selected = true; selPhoto.appendChild(o);
+    });
+    grid.appendChild(selRes); grid.appendChild(rem); grid.appendChild(selPhoto);
+    card.appendChild(grid);
+
+    var spRow = el("div"); spRow.className = "spares-row";
+    var lbl = el("label");
+    var chk = el("input"); chk.type = "checkbox"; chk.className = "sp-chk"; chk.checked = it.defaultSpares;
+    lbl.appendChild(chk);
+    lbl.appendChild(document.createTextNode(" Needs C1 Spare Part Requisition: " + it.part + " (Qty: 1)"));
+    spRow.appendChild(lbl);
+    card.appendChild(spRow);
+
+    box.appendChild(card);
+  });
+
+  byId("insp-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var cards = box.querySelectorAll(".chk-card");
+    var items = [];
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      items.push({
+        item_code: c.dataset.code,
+        result: c.querySelector(".res-sel").value,
+        remarks: c.querySelector(".rem-inp").value,
+        photo_id: c.querySelector(".photo-sel").value,
+        needs_spares: c.querySelector(".sp-chk").checked,
+        spare_qty: 1
+      });
+    }
+    var payload = {
+      vessel: byId("vessel").value,
+      inspection_type: byId("inspection_type").value,
+      port: byId("port").value,
+      items: items
+    };
+    say("Submitting checklist to AWS Lambda + Private S3...");
+    fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().then(function (d) { return { code: r.status, data: d }; }); })
+      .then(function (res) {
+        if (res.code === 202 && res.data.inspection) {
+          var rec = res.data.inspection;
+          say("Submitted " + rec.insp_id + ". Waiting for n8n C2 to create Odoo Maintenance work orders and Master's summary...");
+          byId("r-title").textContent = rec.insp_id + " · " + rec.vessel;
+          byId("r-status").textContent = rec.status;
+          byId("r-meta").textContent = [rec.inspection_type, "Port: " + rec.port, "Inspector: " + rec.inspector].join(" · ");
+          var tb = byId("r-table").querySelector("tbody"); tb.textContent = "";
+          rec.items.forEach(function (it) {
+            var tr = el("tr");
+            tr.appendChild(el("td", it.category));
+            tr.appendChild(el("td", it.title));
+            tr.appendChild(el("td", it.result));
+            tr.appendChild(el("td", it.result === "Fail"
+              ? ("⚙️ Queued for Odoo Work Order" + (it.needs_spares ? " + Auto C1 Requisition (" + it.spare_part_no + ")" : ""))
+              : "No action required"));
+            tb.appendChild(tr);
+          });
+          byId("report").hidden = false;
+        } else {
+          say(res.data.error || ("Submission returned HTTP " + res.code));
+        }
+      })
+      .catch(function () { say("Network error. Make sure the C2 Function URL is configured."); });
+  });
+})();
+</script>
+</body>
+</html>

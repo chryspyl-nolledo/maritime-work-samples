@@ -1,0 +1,4 @@
+request_id,vessel,equipment_code,title,maintenance_type,raised_by,date_raised,priority,request_type,status,notes
+CR-001,MV Demo Navigator,ER-AE1,AE1 fuel injection pump leaking – replacement pump needed,Corrective,C/E,2026-11-27,High,Spare part,Requested,Purchase request: 1 x fuel injection pump (maker part no. per manual)
+CR-002,MV Demo Navigator,BR-NAV-RAD1,X-Band radar display dim / weak echoes found during monthly check (PMS-007) – shore technician required,Corrective,C/O,2026-11-28,High,Service / technician,Requested,"Book Furuno-certified technician at next port; 2/M found defect, C/O raised request"
+CR-003,MV Demo Navigator,DK-FFE-FB,EV fire blanket torn during monthly check (PMS-014) – 2 new blankets required,Corrective,C/O,2026-11-29,Medium,Safety equipment,Requested,Purchase request: 2 x EV fire blanket (car deck); needs Superintendent + DPA approval
